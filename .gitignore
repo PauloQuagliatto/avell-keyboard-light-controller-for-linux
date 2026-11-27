@@ -1,0 +1,7 @@
+# Zig build output and cache.
+/zig-out/
+/.zig-cache/
+/zig-cache/
+
+# Design notes, kept local.
+/PLAN.md
