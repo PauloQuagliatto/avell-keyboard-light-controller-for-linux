@@ -1,0 +1,28 @@
+# ~/.config/systemd/user/avell-leds.service
+#
+# Brings the saved colour back at login. install.sh installs and enables this
+# for you; it needs no terminal.
+#
+# It does not do the LED writes itself. It runs `avell-leds restore`, which
+# asks polkit to start the root helper, and the helper then owns the writes and
+# keeps animating Fade and Cycle for as long as you are logged in.
+#
+# Brightness is already restored independently by
+# systemd-backlight@leds:uniwill:multicolor:kbd_backlight.service, which
+# systemd sets up from the device's own udev properties.
+
+[Unit]
+Description=Restore Avell keyboard LED colour
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# polkit's allow_active only applies once the session is active, which can lag
+# slightly behind the unit starting.
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/avell-leds restore
+
+[Install]
+WantedBy=graphical-session.target

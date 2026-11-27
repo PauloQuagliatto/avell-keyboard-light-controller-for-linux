@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Avell LEDs
+Comment=Keyboard backlight colour, brightness and effects
+Exec=/usr/bin/avell-leds
+Icon=input-keyboard
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=keyboard;backlight;led;rgb;colour;color;
+StartupWMClass=dev.avell.leds
