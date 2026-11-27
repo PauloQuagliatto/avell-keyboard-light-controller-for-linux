@@ -1,0 +1,14 @@
+# /etc/udev/rules.d/99-avell-leds.rules
+#
+# The uniwill LED attributes are created root:root 0644, so only root can
+# write them. Hand them to the `video` group so avell-leds runs as your own
+# user and never needs root.
+
+ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="uniwill:multicolor:*", \
+  RUN+="/usr/bin/chgrp video /sys%p/brightness /sys%p/multi_intensity", \
+  RUN+="/usr/bin/chmod g+w /sys%p/brightness /sys%p/multi_intensity"
+
+# rainbow_animation lives on the platform device, not under /sys/class/leds.
+ACTION=="add|change", SUBSYSTEM=="platform", KERNEL=="INOU0000:00", \
+  RUN+="/usr/bin/chgrp video /sys%p/rainbow_animation", \
+  RUN+="/usr/bin/chmod g+w /sys%p/rainbow_animation"
