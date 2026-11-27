@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+
+<!--
+  /usr/share/polkit-1/actions/dev.avell.leds.policy
+
+  Lets the GUI start the privileged LED helper.
+
+  allow_active is "yes", so the active local session gets this without a
+  password and without a polkit agent running. That is deliberate: it is what
+  makes the GUI work with no terminal. The grant is bounded by what the helper
+  can do, which is why exec.path must point at a root-owned binary that
+  refuses every argument except "helper-daemon".
+
+  If you would rather be asked each time, change allow_active to
+  "auth_admin_keep". That requires a polkit agent in your session
+  (hyprpolkitagent on Hyprland), or the prompt cannot be shown.
+-->
+<policyconfig>
+  <vendor>avell-leds</vendor>
+
+  <action id="dev.avell.leds.helper">
+    <description>Control the Avell keyboard backlight</description>
+    <message>Authentication is required to control the keyboard backlight</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/avell-leds/avell-leds</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>
